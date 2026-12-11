@@ -226,19 +226,19 @@ function capitalize(word) {
 }
 
 function creaturePath(element) {
-    return "Images/" +
+    return "./" +
         companions[element].folder +
         "/full.png";
 }
 
 function habitatPath(element) {
-    return "Images/backgrounds/" +
+    return "./backgrounds/" +
         element +
         ".png";
 }
 
 function foodPath(id) {
-    return "Images/food/" +
+    return "./food/" +
         id +
         ".png";
 }
