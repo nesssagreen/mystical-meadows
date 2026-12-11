@@ -1,0 +1,1284 @@
+
+/* MYSTICAL MEADOWS */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #9474c5;
+    --dark-purple: #65488c;
+    --light-purple: #e8d9f5;
+    --cream: #fffaf4;
+    --text: #49365f;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e8d9f5;
+    color: #49365f;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* SCREEN MANAGEMENT */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+}
+
+
+/* TITLE SCREEN */
+
+#title-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 450px;
+    overflow: hidden;
+
+    background-image: url("Images/backgrounds/title.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #d8c6ee;
+}
+
+.title-content {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    z-index: 5;
+}
+
+
+/* ORIGINAL LOGO */
+
+.title-logo {
+    display: block;
+
+    width: 65%;
+    max-width: 800px;
+    height: 42vh;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+    filter:
+        drop-shadow(0 3px 4px #39244f)
+        drop-shadow(0 0 12px #39244f88);
+}
+
+
+/* TITLE TAGLINE */
+
+.tagline {
+    color: #fffaf4;
+
+    font-size: clamp(16px, 2.2vw, 26px);
+    font-weight: bold;
+
+    margin: 0 0 18px;
+
+    text-shadow:
+        2px 2px 3px #382044,
+        -2px -2px 3px #382044,
+        0 0 8px #382044,
+        0 0 15px #382044;
+}
+
+
+/* MAIN BUTTON */
+
+.main-button {
+    background: linear-gradient(
+        135deg,
+        #b99add,
+        #8b6ab8
+    );
+
+    color: white;
+
+    border: 2px solid #e9d9ff;
+    border-radius: 25px;
+
+    padding: 13px 28px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px #49365f66;
+}
+
+#start-button {
+    position: relative;
+    z-index: 6;
+}
+
+
+/* ANIMATED TITLE COMPANIONS */
+
+.title-companions {
+    position: absolute;
+
+    bottom: 1%;
+    left: 0;
+
+    width: 100%;
+    height: 37vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    padding: 0 3%;
+    gap: 1%;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+.title-companions img {
+    display: block;
+
+    width: 24%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    filter: drop-shadow(0 5px 5px #39244f44);
+
+    animation: title-bounce 2.5s ease-in-out infinite;
+}
+
+.title-companions img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.title-companions img:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.title-companions img:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.title-companions img:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+@keyframes title-bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+/* SECONDARY BUTTONS */
+
+.secondary-button {
+    background: #e2d2f3;
+    color: #65488c;
+
+    border: 1px solid #c6addf;
+    border-radius: 20px;
+
+    padding: 10px 18px;
+
+    font-weight: bold;
+}
+
+
+/* QUIZ AND RESULTS */
+
+#quiz-screen,
+#result-screen {
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #e9d8fa,
+        #fce4ed,
+        #d6e8fa
+    );
+}
+
+.panel {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 30px;
+
+    border-radius: 25px;
+    background: #fffaf7;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px #65488c30;
+}
+
+.panel h1 {
+    font-family: Georgia, serif;
+    color: #65488c;
+}
+
+#quiz-progress {
+    font-size: 14px;
+}
+
+.quiz-progress-track {
+    width: 100%;
+    height: 10px;
+
+    background: #e8d9f5;
+
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#quiz-progress-fill {
+    height: 100%;
+    background: #a17bcc;
+    transition: width 0.3s;
+}
+
+#quiz-question {
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+#quiz-answers {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.answer-button {
+    background: #eee3fa;
+    border: 2px solid #d7c1ee;
+
+    color: #49365f;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    font-size: 16px;
+}
+
+.answer-button:hover {
+    background: #d9c2f0;
+}
+
+.result-creature {
+    display: block;
+
+    width: 100%;
+    height: 280px;
+
+    object-fit: contain;
+}
+
+#result-description {
+    line-height: 1.6;
+}
+
+#pet-name {
+    display: block;
+
+    width: 85%;
+
+    margin: 15px auto 20px;
+    padding: 12px;
+
+    border: 2px solid #cdb5e7;
+    border-radius: 12px;
+
+    font-size: 17px;
+    text-align: center;
+
+    color: #49365f;
+}
+
+
+/* MAIN GAME SCREEN */
+
+#game-screen {
+    flex-direction: column;
+    background: #f5edf9;
+}
+
+
+/* PET INFORMATION */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 12px 25px;
+
+    background: #fffafc;
+}
+
+.pet-information h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+#pet-element {
+    font-size: 13px;
+    color: #8c71ae;
+}
+
+
+/* STAT METERS */
+
+.pet-stats {
+    display: flex;
+    gap: 18px;
+}
+
+.stat {
+    width: 145px;
+
+    text-align: center;
+    font-size: 12px;
+}
+
+.stat-track {
+    height: 14px;
+    margin-top: 5px;
+
+    border: 1px solid #c7b1df;
+    border-radius: 12px;
+
+    background: #eee5f5;
+
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    width: 50%;
+
+    transition: width 0.4s ease;
+
+    border-radius: 12px;
+}
+
+.fullness {
+    background: linear-gradient(
+        90deg,
+        #f4bb76,
+        #f7dca0
+    );
+}
+
+.happiness {
+    background: linear-gradient(
+        90deg,
+        #c298e5,
+        #efa6d2
+    );
+}
+
+
+/* FULL HABITAT ARTWORK */
+
+#habitat {
+    position: relative;
+
+    width: min(100%, 1100px, 78vh);
+    margin: 0 auto;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #e8d9f5;
+}
+
+#habitat-background {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* LARGER IN-GAME COMPANION */
+
+#pet-container {
+    position: absolute;
+
+    left: 50%;
+    bottom: 2%;
+
+    width: 65%;
+    height: 85%;
+
+    transform: translateX(-50%);
+
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+#creature-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    cursor: pointer;
+    user-select: none;
+
+    animation: idle 3s ease-in-out infinite;
+}
+
+
+/* IDLE ANIMATION */
+
+@keyframes idle {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+}
+
+
+/* HAPPY ANIMATION */
+
+#creature-image.happy {
+    animation: happy-bounce 0.6s ease;
+}
+
+@keyframes happy-bounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+
+}
+
+
+/* DISLIKED FOOD ANIMATION */
+
+#creature-image.dislike {
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25%, 75% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+}
+
+
+/* REACTION BUBBLE */
+
+#reaction-bubble {
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: clamp(25px, 5vw, 55px);
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+/* GAME MESSAGES */
+
+#game-message {
+    position: absolute;
+
+    top: 12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    max-width: 90%;
+    width: max-content;
+
+    padding: 10px 18px;
+
+    background: #fffaf4ed;
+    border-radius: 20px;
+
+    font-weight: bold;
+    text-align: center;
+
+    opacity: 0;
+
+    transition: opacity 0.2s;
+
+    pointer-events: none;
+    z-index: 6;
+}
+
+#game-message.visible {
+    opacity: 1;
+}
+
+
+/* HABITAT SPARKLES */
+
+#sparkle-layer {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    background: #fff8db;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px white;
+
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+
+    0%, 100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+
+}
+
+
+/* GAME TABS */
+
+.game-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding: 12px;
+
+    background: #fffafc;
+}
+
+.tab-button {
+    background: #cbb4e5;
+    color: white;
+
+    border: 1px solid #b29acf;
+    border-radius: 15px;
+
+    padding: 10px 22px;
+
+    font-weight: bold;
+}
+
+.tab-button.selected {
+    background: #9474c5;
+}
+
+
+/* INVENTORY */
+
+#inventory {
+    padding: 10px 20px 20px;
+
+    background: #eee5f6;
+
+    text-align: center;
+}
+
+#inventory-instructions {
+    font-size: 13px;
+    margin: 0 0 12px;
+
+    color: #80669e;
+}
+
+#inventory-items {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* INVENTORY CARDS */
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 95px;
+    min-height: 105px;
+
+    padding: 8px;
+
+    background: #fffafc;
+
+    border: 2px solid #d8c6eb;
+    border-radius: 15px;
+
+    color: #49365f;
+}
+
+.item-card:hover {
+    background: #f4e8ff;
+    transform: translateY(-3px);
+}
+
+.item-card img {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+.item-card span {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* HABITAT CARDS */
+
+.habitat-card {
+    width: 150px;
+}
+
+.habitat-card img {
+    width: 130px;
+    height: 85px;
+}
+
+
+/* COMPANION CARDS */
+
+.companion-card {
+    width: 130px;
+}
+
+.companion-card img {
+    width: 105px;
+    height: 105px;
+}
+
+
+/* PETTING */
+
+.pet-action {
+    font-size: 40px;
+}
+
+
+/* BOTTOM BUTTONS */
+
+.game-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding: 15px;
+
+    background: #fffafc;
+}
+
+
+/* SMALLER SCREENS */
+
+@media (max-width: 650px) {
+
+    .title-content {
+        top: 8%;
+        width: 95%;
+    }
+
+    .title-logo {
+        width: 90%;
+        height: 35vh;
+    }
+
+    .title-companions {
+        height: 30vh;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .pet-stats {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stat {
+        width: 40%;
+    }
+
+    .tab-button {
+        padding: 9px 15px;
+    }
+
+    .item-card {
+        width: 80px;
+        min-height: 90px;
+    }
+
+    .item-card img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .habitat-card {
+        width: 135px;
+    }
+
+    .habitat-card img {
+        width: 115px;
+        height: 75px;
+    }
+
+    .companion-card {
+        width: 110px;
+    }
+
+    .companion-card img {
+        width: 90px;
+        height: 90px;
+    }
+
+}
+/* FINAL TITLE SCREEN SIZE ADJUSTMENTS */
+
+#title-screen .title-content {
+    top: 0;
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%);
+}
+
+/* Larger logo */
+
+#title-screen .title-logo {
+    width: 90%;
+    max-width: 1200px;
+    height: 48vh;
+    max-height: none;
+    object-fit: contain;
+    transform: scale(1.65);
+    margin: 0 auto;
+}
+
+/* Larger tagline with strong shadow */
+
+#title-screen .tagline {
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: bold;
+    color: #fffaf4;
+    margin: 0 0 22px;
+
+    text-shadow:
+        2px 2px 4px #382044,
+        -2px -2px 4px #382044,
+        0 0 10px #382044,
+        0 0 18px #382044;
+}
+
+/* Larger Find Your Companion button */
+
+#title-screen #start-button {
+    font-size: 24px;
+    font-weight: bold;
+    padding: 18px 42px;
+    min-width: 280px;
+    border-radius: 35px;
+    border: 2px solid #e9d9ff;
+
+    background: linear-gradient(
+        135deg,
+        #b99add,
+        #8b6ab8
+    );
+
+    color: white;
+    box-shadow: 0 5px 15px #38204480;
+}
+/* LARGER TITLE TEXT AND BUTTON */
+
+#title-screen .tagline {
+    font-size: 2.8vw;
+    font-weight: bold;
+    color: #fffaf4;
+
+    margin-top: 1vh;
+    margin-bottom: 2vh;
+
+    text-shadow:
+        2px 2px 4px #382044,
+        -2px -2px 4px #382044,
+        0 0 10px #382044,
+        0 0 18px #382044;
+}
+
+#title-screen #start-button {
+    font-size: 2.2vw;
+    font-weight: bold;
+
+    width: 28vw;
+    padding: 2vh 2vw;
+
+    border-radius: 50px;
+    border: 2px solid #e9d9ff;
+
+    background: linear-gradient(
+        135deg,
+        #b99add,
+        #8b6ab8
+    );
+
+    color: white;
+    box-shadow: 0 5px 15px #38204480;
+}
+/* LARGER QUIZ SCREEN */
+
+#quiz-screen {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 3vw;
+}
+
+#quiz-screen .quiz-panel {
+    width: 65vw;
+    max-width: none;
+    padding: 3vw;
+    border-radius: 2vw;
+}
+
+/* Quiz heading */
+
+#quiz-screen h1 {
+    font-size: 3.5vw;
+    margin: 0 0 1.5vh;
+}
+
+/* Question counter */
+
+#quiz-progress {
+    font-size: 1.5vw;
+    margin-bottom: 1.5vh;
+}
+
+/* Progress bar */
+
+.quiz-progress-track {
+    height: 1.5vh;
+    border-radius: 2vw;
+}
+
+/* Question text */
+
+#quiz-question {
+    font-size: 2.5vw;
+    margin: 3vh 0;
+}
+
+/* Answer buttons */
+
+#quiz-answers {
+    gap: 1.5vh;
+    margin-bottom: 3vh;
+}
+
+#quiz-answers button {
+    width: 100%;
+    font-size: 1.8vw;
+    padding: 2vh 2vw;
+    border-radius: 1.5vw;
+}
+
+/* Title screen button */
+
+#quiz-back {
+    font-size: 1.5vw;
+    padding: 1.5vh 2.5vw;
+    border-radius: 2vw;
+}
+/* =========================================
+   LARGER COMPANION REVEAL SCREEN
+   ========================================= */
+
+#result-screen {
+    width: 100%;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 2vw;
+}
+
+#result-screen .result-panel {
+    width: 65vw;
+    max-width: none;
+    padding: 2vw;
+    border-radius: 2vw;
+}
+
+#result-screen h1 {
+    font-size: 3vw;
+    margin: 0 0 1vh;
+}
+
+#result-element {
+    font-size: 2vw;
+    margin: 1vh 0;
+}
+
+#result-creature {
+    width: 100%;
+    height: 32vh;
+    object-fit: contain;
+}
+
+#result-name {
+    font-size: 2.5vw;
+    margin: 1vh 0;
+}
+
+#result-description {
+    font-size: 1.5vw;
+    line-height: 1.5;
+    margin: 1.5vh 0;
+}
+
+#result-screen label {
+    font-size: 1.5vw;
+    font-weight: bold;
+}
+
+#pet-name {
+    width: 85%;
+    font-size: 1.8vw;
+    padding: 1.5vh 2vw;
+    margin: 2vh auto;
+    border-radius: 1vw;
+}
+
+#enter-game {
+    font-size: 1.8vw;
+    padding: 1.8vh 3vw;
+    border-radius: 3vw;
+}
+
+
+/* =========================================
+   LARGER MAIN GAME SCREEN
+   ========================================= */
+
+#game-screen {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* PET NAME AND ELEMENT */
+
+.game-header {
+    padding: 1.5vh 3vw;
+    gap: 2vw;
+}
+
+.pet-information h2 {
+    font-size: 2.5vw;
+    margin: 0;
+}
+
+#pet-element {
+    font-size: 1.3vw;
+}
+
+
+/* FULLNESS AND HAPPINESS BARS */
+
+.pet-stats {
+    gap: 2vw;
+}
+
+.stat {
+    width: 15vw;
+    font-size: 1.3vw;
+}
+
+.stat-track {
+    height: 1.8vh;
+    border-radius: 2vw;
+}
+
+
+/* =========================================
+   FULL HABITAT BACKGROUND
+   ========================================= */
+
+#habitat {
+    position: relative;
+
+    width: min(95vw, 78vh);
+    max-width: none;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+#habitat-background {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* LARGER COMPANION */
+
+#pet-container {
+    position: absolute;
+
+    left: 50%;
+    bottom: 2%;
+
+    width: 70%;
+    height: 85%;
+
+    transform: translateX(-50%);
+}
+
+#creature-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+
+/* =========================================
+   LARGER NAVIGATION BUTTONS
+   ========================================= */
+
+.game-tabs {
+    gap: 1vw;
+    padding: 1.5vh 2vw;
+}
+
+.tab-button {
+    font-size: 1.6vw;
+    padding: 1.5vh 2.5vw;
+    border-radius: 2vw;
+}
+
+
+/* =========================================
+   LARGER INVENTORY AND FOOD CARDS
+   ========================================= */
+
+#inventory {
+    padding: 1.5vh 2vw 2vh;
+}
+
+#inventory-instructions {
+    font-size: 1.3vw;
+    margin-bottom: 1.5vh;
+}
+
+#inventory-items {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8vw;
+}
+
+.item-card {
+    width: 8.5vw;
+    min-height: 11vh;
+
+    padding: 0.8vw;
+
+    border-radius: 1.2vw;
+}
+
+.item-card img {
+    width: 6vw;
+    height: 6vw;
+
+    object-fit: contain;
+}
+
+.item-card span {
+    font-size: 1.1vw;
+    margin-top: 0.5vh;
+}
+
+
+/* LARGER HABITAT SELECTION CARDS */
+
+.habitat-card {
+    width: 20vw;
+}
+
+.habitat-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* LARGER COMPANION SELECTION CARDS */
+
+.companion-card {
+    width: 18vw;
+}
+
+.companion-card img {
+    width: 14vw;
+    height: 14vw;
+    object-fit: contain;
+}
+
+
+/* PET INTERACTION */
+
+.pet-action {
+    font-size: 4vw;
+}
+
+#reaction-bubble {
+    font-size: 4vw;
+}
+
+#game-message {
+    font-size: 1.5vw;
+    padding: 1.5vh 2vw;
+    border-radius: 2vw;
+}
+
+
+
+.game-footer {
+    gap: 1vw;
+    padding: 1.5vh 2vw;
+}
+
+.game-footer button {
+    font-size: 1.3vw;
+    padding: 1.2vh 2vw;
+    border-radius: 2vw;
+}

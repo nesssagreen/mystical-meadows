@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystical Meadows</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- TITLE SCREEN -->
+
+    <section id="title-screen" class="screen active">
+
+        <div class="title-content">
+
+            <img class="title-logo"
+                 src="Images/ui/logo.png"
+                 alt="Mystical Meadows">
+
+            <p class="tagline">
+                Your very own mystical pocket creature.
+            </p>
+
+            <button id="start-button" class="main-button">
+                Find your companion
+            </button>
+
+        </div>
+
+        <div class="title-companions">
+
+            <img src="Images/phoenix/full.png"
+                 alt="Phoenix">
+
+            <img src="Images/waterdragon/full.png"
+                 alt="Water Dragon">
+
+            <img src="Images/kirin/full.png"
+                 alt="Kirin">
+
+            <img src="Images/cloudfox/full.png"
+                 alt="Cloud Fox">
+
+        </div>
+
+    </section>
+
+
+    <!-- PERSONALITY QUIZ -->
+
+    <section id="quiz-screen" class="screen">
+
+        <div class="panel quiz-panel">
+
+            <h1>Discover Your Element</h1>
+
+            <p id="quiz-progress"></p>
+
+            <div class="quiz-progress-track">
+                <div id="quiz-progress-fill"></div>
+            </div>
+
+            <h2 id="quiz-question"></h2>
+
+            <div id="quiz-answers"></div>
+
+            <button id="quiz-back" class="secondary-button">
+                Title Screen
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ RESULTS -->
+
+    <section id="result-screen" class="screen">
+
+        <div class="panel result-panel">
+
+            <h1>Your Mystical Companion</h1>
+
+            <h2 id="result-element"></h2>
+
+            <img id="result-creature"
+                 class="result-creature"
+                 alt="Your mystical companion">
+
+            <h2 id="result-name"></h2>
+
+            <p id="result-description"></p>
+
+            <label for="pet-name">
+                What would you like to name your companion?
+            </label>
+
+            <input id="pet-name"
+                   type="text"
+                   maxlength="20"
+                   placeholder="Enter a name"
+                   autocomplete="off">
+
+            <button id="enter-game" class="main-button">
+                Enter Mystical Meadows
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN GAME -->
+
+    <section id="game-screen" class="screen">
+
+        <header class="game-header">
+
+            <div class="pet-information">
+
+                <h2 id="pet-display-name"></h2>
+
+                <span id="pet-element"></span>
+
+            </div>
+
+            <div class="pet-stats">
+
+                <div class="stat">
+
+                    <span>Fullness</span>
+
+                    <div class="stat-track">
+                        <div id="fullness-fill"
+                             class="stat-fill fullness">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stat">
+
+                    <span>Happiness</span>
+
+                    <div class="stat-track">
+                        <div id="happiness-fill"
+                             class="stat-fill happiness">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HABITAT -->
+
+        <main id="habitat">
+
+            <img id="habitat-background"
+                 alt="Mystical habitat">
+
+            <div id="sparkle-layer"></div>
+
+            <div id="pet-container">
+
+                <img id="creature-image"
+                     alt="Your companion"
+                     draggable="false">
+
+                <div id="reaction-bubble"></div>
+
+            </div>
+
+            <div id="game-message"
+                 aria-live="polite">
+            </div>
+
+        </main>
+
+
+        <!-- GAME TABS -->
+
+        <nav class="game-tabs">
+
+            <button class="tab-button selected"
+                    data-tab="food">
+                Food
+            </button>
+
+            <button class="tab-button"
+                    data-tab="habitats">
+                Habitats
+            </button>
+
+            <button class="tab-button"
+                    data-tab="companions">
+                Companions
+            </button>
+
+            <button class="tab-button"
+                    data-tab="pet">
+                Pet
+            </button>
+
+        </nav>
+
+
+        <!-- INVENTORY -->
+
+        <section id="inventory">
+
+            <p id="inventory-instructions"></p>
+
+            <div id="inventory-items"></div>
+
+        </section>
+
+
+        <!-- BOTTOM BUTTONS -->
+
+        <footer class="game-footer">
+
+            <button id="rename-button"
+                    class="secondary-button">
+                Rename Pet
+            </button>
+
+            <button id="title-button"
+                    class="secondary-button">
+                Title Screen
+            </button>
+
+            <button id="restart-button"
+                    class="secondary-button">
+                Restart Game
+            </button>
+
+        </footer>
+
+    </section>
+
+    <script src="./game.js"></script>
+
+</body>
+</html>
